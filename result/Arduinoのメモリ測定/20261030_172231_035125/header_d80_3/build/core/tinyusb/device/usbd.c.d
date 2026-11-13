@@ -1,0 +1,29 @@
+/Users/hirookahana/アジャイルワーク2/3周目/train_python/result/MOE3HeaderCompile/20261030_172231_035125/header_d80_3/build/core/tinyusb/device/usbd.c.o: \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/device/usbd.c \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/tusb_option.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_compiler.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/variants/UNOWIFIR4/tusb_config.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_mcu.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/device/dcd.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_common.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_compiler.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_verify.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_types.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_debug.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_timeout.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/osal/osal.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/osal/osal_none.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_fifo.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/tusb.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_common.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/osal/osal.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_fifo.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/class/hid/hid.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/device/usbd.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/class/hid/hid_device.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/class/hid/hid.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/class/cdc/cdc_device.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/class/cdc/cdc.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/common/tusb_private.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/device/usbd.h \
+ /Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/tinyusb/device/usbd_pvt.h

@@ -1,0 +1,139 @@
+\documentclass[a4paper,12pt,oneside]{jex}
+
+\renewcommand{\baselinestretch}{1.1}
+\setlength{\textwidth}{16cm}
+\setlength{\textheight}{24cm}
+\setlength{\evensidemargin}{0cm}
+\setlength{\oddsidemargin}{0cm}
+\setlength{\topmargin}{-1.0cm}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{xcolor}
+\usepackage[cmex10]{amsmath}
+\usepackage{booktabs}
+\usepackage{ascmac}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{colortbl}
+\usepackage{float} 
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage[dvipdfmx]{hyperref}
+\hypersetup{%
+ bookmarksnumbered=true,%
+ colorlinks=true,%
+ linkcolor=black,
+ citecolor=black,
+ urlcolor=black}
+\usepackage{pxjahyper}
+\usepackage[haranoaji]{pxchfon} % (u)pLaTeXのときは必要
+\usepackage{multirow,multicol}
+\usepackage{wrapfig}
+\usepackage{listings,jvlisting} 
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{comment}
+
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!45!black},
+    stringstyle=\color{red!60!black},
+    backgroundcolor=\color{gray!7},
+    frame=single,
+    numbers=left,
+    numberstyle=\scriptsize\color{gray},
+    numbersep=8pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4
+}
+
+
+\lstdefinestyle{cppstyle}{
+    language=C++,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!45!black},
+    stringstyle=\color{red!60!black},
+    backgroundcolor=\color{gray!7},
+    frame=single,
+    numbers=left,
+    numberstyle=\scriptsize\color{gray},
+    numbersep=8pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4
+}
+
+
+\captionsetup{format=hang}
+\lstset{
+  basicstyle={\ttfamily\small},
+  identifierstyle={\small},
+  commentstyle={\small\itshape\color{gray}},
+  keywordstyle={\small\bfseries\color{blue}},
+  stringstyle={\small\ttfamily\color{brown}},
+  showstringspaces=false,
+  frame={tb},
+  breaklines=true,
+  columns=[l]{fullflexible},
+  numbers=left,
+  numberstyle={\scriptsize},
+  stepnumber=1,
+  numbersep=1zw,
+  lineskip=-0.5ex
+}
+\renewcommand{\lstlistingname}{ソースコード}
+
+\makeatletter
+    \let\l@chapter@x=\l@chapter
+    \def\l@chapter#1#2{\l@chapter@x{#1}\@empty}
+\makeatother
+
+\pagestyle{headings}
+
+\title{
+  \bfseries\vskip30pt
+  アジャイルワーク２　実験報告書\\
+  \vspace{1cm}
+}
+
+\author{
+  \\
+  千葉工業大学\\
+  情報変革科学部 情報工学科\\[.6em]
+  報告書記載日　2026年11月13日\\
+  実験期間　2026年10月23日〜11月12日\\
+  \\
+  \vspace{.5cm}
+}
+
+\date{\shortstack{%
+  \bfseries\Large
+  {\hspace{2cm}}学生番号 \underline{\makebox[8cm][c]{25G1113}} \\[50pt]
+  {\hspace{2cm}}氏{\hspace{2em}}名 \underline{\makebox[8cm][c]{廣岡　花}}%
+}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\thispagestyle{empty}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+{\small\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+
+ \input{Agilereport}
+\typeout{}
+
+\end{document}

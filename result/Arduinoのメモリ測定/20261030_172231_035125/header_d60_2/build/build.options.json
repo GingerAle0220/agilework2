@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../..",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "arduino:renesas_uno:unor4wifi",
+  "hardwareFolders": "/Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0,/Users/hirookahana/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0",
+  "otherLibrariesFolders": "/Users/hirookahana/Documents/Arduino/libraries",
+  "sketchLocation": "/Users/hirookahana/アジャイルワーク2/3周目/train_python/result/MOE3HeaderCompile/20261030_172231_035125/header_d60_2"
+}
