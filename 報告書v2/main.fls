@@ -1,0 +1,624 @@
+PWD /Users/hirookahana/アジャイルワーク2/9周目/報告書v2
+INPUT /usr/local/texlive/2025/texmf.cnf
+INPUT /usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf
+INPUT /usr/local/texlive/2025/texmf.cnf
+INPUT /usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf
+INPUT /usr/local/texlive/2025/texmf-var/web2c/euptex/uplatex.fmt
+INPUT main.tex
+OUTPUT main.log
+INPUT ./jex.cls
+INPUT jex.cls
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/japanese-otf/otf.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/japanese-otf/otf.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/japanese-otf/ajmacros.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/japanese-otf/ajmacros.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/japanese-otf/ajmacros.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/base/jbk12.clo
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/base/jbk12.clo
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/base/jbk12.clo
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/dvipdfmx.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/dvipdfmx.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/dvipdfmx.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/ascmac/ascmac.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/ascmac/ascmac.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/ascmac/tascmac.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/ascmac/tascmac.sty
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/ascmac/ascgrp.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/colortbl/colortbl.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/colortbl/colortbl.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/float/float.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/float/float.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/textcomp.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/textcomp.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/atbegshi/atbegshi.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hdvipdfm.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hdvipdfm.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hdvipdfm.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/atveryend/atveryend.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-enc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-enc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bxjatoucs/bxjatoucs.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bxjatoucs/bxjatoucs.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/bxjatoucs/bxjatoucs.sty
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bxjatoucs/bxjatoucs-cid.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bxjatoucs/bxjatoucs-jis.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bxjatoucs/bxjatoucs-tojis.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-ajm.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-ajm.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-ajm.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-uni.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-uni.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxjahyper/pxjahyper-uni.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxchfon/pxchfon.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxchfon/pxchfon.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxchfon/pxchfon0.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxchfon/pxchfon0.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/pxufont/pxufont-ruby.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/pxufont/pxufont-ruby.sty
+INPUT /usr/local/texlive/texmf-local/tex/platex/pxchfon/pxchfon-extras.def
+INPUT /usr/local/texlive/texmf-local/tex/platex/pxchfon/pxchfon-extras.def
+INPUT /usr/local/texlive/texmf-local/tex/platex/pxchfon/pxchfon-extras.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/platex/pxchfon/pxchfon0.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/multirow/multirow.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/multirow/multirow.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/multicol.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/multicol.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/jvlisting/jvlisting.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/jvlisting/jvlisting.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/tabularx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/tabularx.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/caption/subcaption.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/caption/subcaption.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/comment/comment.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/comment/comment.sty
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
+INPUT ./main.aux
+INPUT ./main.aux
+INPUT main.aux
+OUTPUT main.aux
+INPUT ./main.out
+INPUT ./main.out
+INPUT main.out
+INPUT main.out
+INPUT ./main.out
+INPUT ./main.out
+OUTPUT main.out
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr17.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr8.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr6.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi8.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/uptex-fonts/jis/upjisr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/uptex-fonts/jis/upjisr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr17.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/uptex-fonts/jis/upjisr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+OUTPUT main.dvi
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr10.tfm
+INPUT ./main.toc
+INPUT ./main.toc
+INPUT main.toc
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/uptex-fonts/jis/upjisr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+OUTPUT main.toc
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
+INPUT ./Agilereport.tex
+INPUT ./Agilereport.tex
+INPUT ./Agilereport.tex
+INPUT ./Agilereport.tex
+INPUT Agilereport.tex
+INPUT ./fig/カラーセンサー仕組み.png
+INPUT ./fig/カラーセンサー仕組み.png
+INPUT ./fig/カラーセンサー仕組み.png
+INPUT extractbb -B cropbox -O fig/カラーセンサー仕組み.png
+INPUT ./fig/nn3883.png
+INPUT ./fig/nn3883.png
+INPUT ./fig/nn3883.png
+INPUT extractbb -B cropbox -O fig/nn3883.png
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmtt12.tfm
+INPUT ./fig/COOCSR.png
+INPUT ./fig/COOCSR.png
+INPUT ./fig/COOCSR.png
+INPUT extractbb -B cropbox -O fig/COOCSR.png
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlgothr-h.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/utfjmr--v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/utfjmr--h.tfm
+INPUT ./fig/kairozu.pdf
+INPUT ./fig/kairozu.pdf
+INPUT ./fig/kairozu.pdf
+INPUT extractbb -B cropbox -O fig/kairozu.pdf
+INPUT ./fig/kairo1.jpg
+INPUT ./fig/kairo1.jpg
+INPUT ./fig/kairo1.jpg
+INPUT extractbb -B cropbox -O fig/kairo1.jpg
+INPUT ./fig/学習用データ見本.pdf
+INPUT ./fig/学習用データ見本.pdf
+INPUT ./fig/学習用データ見本.pdf
+INPUT extractbb -B cropbox -O fig/学習用データ見本.pdf
+INPUT ./fig/学習用データ.pdf
+INPUT ./fig/学習用データ.pdf
+INPUT ./fig/学習用データ.pdf
+INPUT extractbb -B cropbox -O fig/学習用データ.pdf
+INPUT ./fig/reference_image4_rgb_large.png
+INPUT ./fig/reference_image4_rgb_large.png
+INPUT ./fig/reference_image4_rgb_large.png
+INPUT extractbb -B cropbox -O fig/reference_image4_rgb_large.png
+INPUT ./fig/result-1-1.png
+INPUT ./fig/result-1-1.png
+INPUT ./fig/result-1-1.png
+INPUT extractbb -B cropbox -O fig/result-1-1.png
+INPUT ./fig/result-1-2.png
+INPUT ./fig/result-1-2.png
+INPUT ./fig/result-1-2.png
+INPUT extractbb -B cropbox -O fig/result-1-2.png
+INPUT ./fig/result-1-3.png
+INPUT ./fig/result-1-3.png
+INPUT ./fig/result-1-3.png
+INPUT extractbb -B cropbox -O fig/result-1-3.png
+INPUT ./fig/result-2-1.png
+INPUT ./fig/result-2-1.png
+INPUT ./fig/result-2-1.png
+INPUT extractbb -B cropbox -O fig/result-2-1.png
+INPUT ./fig/result-2-2.png
+INPUT ./fig/result-2-2.png
+INPUT ./fig/result-2-2.png
+INPUT extractbb -B cropbox -O fig/result-2-2.png
+INPUT ./fig/result-2-3.png
+INPUT ./fig/result-2-3.png
+INPUT ./fig/result-2-3.png
+INPUT extractbb -B cropbox -O fig/result-2-3.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT extractbb -B cropbox -O fig/result-3-1.png
+INPUT ./fig/result-3-2.png
+INPUT ./fig/result-3-2.png
+INPUT ./fig/result-3-2.png
+INPUT extractbb -B cropbox -O fig/result-3-2.png
+INPUT ./fig/result-3-3.png
+INPUT ./fig/result-3-3.png
+INPUT ./fig/result-3-3.png
+INPUT extractbb -B cropbox -O fig/result-3-3.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT extractbb -B cropbox -O fig/result-4-1.png
+INPUT ./fig/result-4-2.png
+INPUT ./fig/result-4-2.png
+INPUT ./fig/result-4-2.png
+INPUT extractbb -B cropbox -O fig/result-4-2.png
+INPUT ./fig/result-5-1.png
+INPUT ./fig/result-5-1.png
+INPUT ./fig/result-5-1.png
+INPUT extractbb -B cropbox -O fig/result-5-1.png
+INPUT ./fig/result-5-2.png
+INPUT ./fig/result-5-2.png
+INPUT ./fig/result-5-2.png
+INPUT extractbb -B cropbox -O fig/result-5-2.png
+INPUT ./fig/result-5-3.png
+INPUT ./fig/result-5-3.png
+INPUT ./fig/result-5-3.png
+INPUT extractbb -B cropbox -O fig/result-5-3.png
+INPUT ./fig/result-6-1.png
+INPUT ./fig/result-6-1.png
+INPUT ./fig/result-6-1.png
+INPUT extractbb -B cropbox -O fig/result-6-1.png
+INPUT ./fig/result-6-2.png
+INPUT ./fig/result-6-2.png
+INPUT ./fig/result-6-2.png
+INPUT extractbb -B cropbox -O fig/result-6-2.png
+INPUT ./fig/result-7-1.png
+INPUT ./fig/result-7-1.png
+INPUT ./fig/result-7-1.png
+INPUT extractbb -B cropbox -O fig/result-7-1.png
+INPUT ./fig/result-7-2.png
+INPUT ./fig/result-7-2.png
+INPUT ./fig/result-7-2.png
+INPUT extractbb -B cropbox -O fig/result-7-2.png
+INPUT ./fig/result-7-3.png
+INPUT ./fig/result-7-3.png
+INPUT ./fig/result-7-3.png
+INPUT extractbb -B cropbox -O fig/result-7-3.png
+INPUT ./fig/result-8-1.png
+INPUT ./fig/result-8-1.png
+INPUT ./fig/result-8-1.png
+INPUT extractbb -B cropbox -O fig/result-8-1.png
+INPUT ./fig/result-8-2.png
+INPUT ./fig/result-8-2.png
+INPUT ./fig/result-8-2.png
+INPUT extractbb -B cropbox -O fig/result-8-2.png
+INPUT ./fig/result-9-1.png
+INPUT ./fig/result-9-1.png
+INPUT ./fig/result-9-1.png
+INPUT extractbb -B cropbox -O fig/result-9-1.png
+INPUT ./fig/result-9-2.png
+INPUT ./fig/result-9-2.png
+INPUT ./fig/result-9-2.png
+INPUT extractbb -B cropbox -O fig/result-9-2.png
+INPUT ./fig/result-9-3.png
+INPUT ./fig/result-9-3.png
+INPUT ./fig/result-9-3.png
+INPUT extractbb -B cropbox -O fig/result-9-3.png
+INPUT ./fig/result-10-1.png
+INPUT ./fig/result-10-1.png
+INPUT ./fig/result-10-1.png
+INPUT extractbb -B cropbox -O fig/result-10-1.png
+INPUT ./fig/result-10-2.png
+INPUT ./fig/result-10-2.png
+INPUT ./fig/result-10-2.png
+INPUT extractbb -B cropbox -O fig/result-10-2.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-C-40-min.png
+INPUT ./fig/result-C-40-min.png
+INPUT ./fig/result-C-40-min.png
+INPUT extractbb -B cropbox -O fig/result-C-40-min.png
+INPUT ./fig/result-C-40-max.png
+INPUT ./fig/result-C-40-max.png
+INPUT ./fig/result-C-40-max.png
+INPUT extractbb -B cropbox -O fig/result-C-40-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-C-40-8.png
+INPUT ./fig/result-C-40-8.png
+INPUT ./fig/result-C-40-8.png
+INPUT extractbb -B cropbox -O fig/result-C-40-8.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-C-60-min.png
+INPUT ./fig/result-C-60-min.png
+INPUT ./fig/result-C-60-min.png
+INPUT extractbb -B cropbox -O fig/result-C-60-min.png
+INPUT ./fig/result-C-60-max.png
+INPUT ./fig/result-C-60-max.png
+INPUT ./fig/result-C-60-max.png
+INPUT extractbb -B cropbox -O fig/result-C-60-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-C-60-8.png
+INPUT ./fig/result-C-60-8.png
+INPUT ./fig/result-C-60-8.png
+INPUT extractbb -B cropbox -O fig/result-C-60-8.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-C-80-min.png
+INPUT ./fig/result-C-80-min.png
+INPUT ./fig/result-C-80-min.png
+INPUT extractbb -B cropbox -O fig/result-C-80-min.png
+INPUT ./fig/result-C-80-max.png
+INPUT ./fig/result-C-80-max.png
+INPUT ./fig/result-C-80-max.png
+INPUT extractbb -B cropbox -O fig/result-C-80-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-C-80-8.png
+INPUT ./fig/result-C-80-8.png
+INPUT ./fig/result-C-80-8.png
+INPUT extractbb -B cropbox -O fig/result-C-80-8.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-C-100-min.png
+INPUT ./fig/result-C-100-min.png
+INPUT ./fig/result-C-100-min.png
+INPUT extractbb -B cropbox -O fig/result-C-100-min.png
+INPUT ./fig/result-C-100-max.png
+INPUT ./fig/result-C-100-max.png
+INPUT ./fig/result-C-100-max.png
+INPUT extractbb -B cropbox -O fig/result-C-100-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-C-100-8.png
+INPUT ./fig/result-C-100-8.png
+INPUT ./fig/result-C-100-8.png
+INPUT extractbb -B cropbox -O fig/result-C-100-8.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-C-z20.png
+INPUT ./fig/result-C-z20.png
+INPUT ./fig/result-C-z20.png
+INPUT extractbb -B cropbox -O fig/result-C-z20.png
+INPUT ./fig/result-C-z40.png
+INPUT ./fig/result-C-z40.png
+INPUT ./fig/result-C-z40.png
+INPUT extractbb -B cropbox -O fig/result-C-z40.png
+INPUT ./fig/result-C-z60.png
+INPUT ./fig/result-C-z60.png
+INPUT ./fig/result-C-z60.png
+INPUT extractbb -B cropbox -O fig/result-C-z60.png
+INPUT ./fig/result-C-z80.png
+INPUT ./fig/result-C-z80.png
+INPUT ./fig/result-C-z80.png
+INPUT extractbb -B cropbox -O fig/result-C-z80.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-D-40-min.png
+INPUT ./fig/result-D-40-min.png
+INPUT ./fig/result-D-40-min.png
+INPUT extractbb -B cropbox -O fig/result-D-40-min.png
+INPUT ./fig/result-D-40-max.png
+INPUT ./fig/result-D-40-max.png
+INPUT ./fig/result-D-40-max.png
+INPUT extractbb -B cropbox -O fig/result-D-40-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-D-40-8.png
+INPUT ./fig/result-D-40-8.png
+INPUT ./fig/result-D-40-8.png
+INPUT extractbb -B cropbox -O fig/result-D-40-8.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-D-60-min.png
+INPUT ./fig/result-D-60-min.png
+INPUT ./fig/result-D-60-min.png
+INPUT extractbb -B cropbox -O fig/result-D-60-min.png
+INPUT ./fig/result-D-60-max.png
+INPUT ./fig/result-D-60-max.png
+INPUT ./fig/result-D-60-max.png
+INPUT extractbb -B cropbox -O fig/result-D-60-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-D-60-8.png
+INPUT ./fig/result-D-60-8.png
+INPUT ./fig/result-D-60-8.png
+INPUT extractbb -B cropbox -O fig/result-D-60-8.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-D-80-min.png
+INPUT ./fig/result-D-80-min.png
+INPUT ./fig/result-D-80-min.png
+INPUT extractbb -B cropbox -O fig/result-D-80-min.png
+INPUT ./fig/result-D-80-max.png
+INPUT ./fig/result-D-80-max.png
+INPUT ./fig/result-D-80-max.png
+INPUT extractbb -B cropbox -O fig/result-D-80-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-D-80-8.png
+INPUT ./fig/result-D-80-8.png
+INPUT ./fig/result-D-80-8.png
+INPUT extractbb -B cropbox -O fig/result-D-80-8.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-3-1.png
+INPUT ./fig/result-D-100-min.png
+INPUT ./fig/result-D-100-min.png
+INPUT ./fig/result-D-100-min.png
+INPUT extractbb -B cropbox -O fig/result-D-100-min.png
+INPUT ./fig/result-D-100-max.png
+INPUT ./fig/result-D-100-max.png
+INPUT ./fig/result-D-100-max.png
+INPUT extractbb -B cropbox -O fig/result-D-100-max.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-4-1.png
+INPUT ./fig/result-D-100-8.png
+INPUT ./fig/result-D-100-8.png
+INPUT ./fig/result-D-100-8.png
+INPUT extractbb -B cropbox -O fig/result-D-100-8.png
+INPUT ./fig/mse_by_dimension.png
+INPUT ./fig/mse_by_dimension.png
+INPUT ./fig/mse_by_dimension.png
+INPUT extractbb -B cropbox -O fig/mse_by_dimension.png
+INPUT ./fig/c_mse_by_zero_rate.png
+INPUT ./fig/c_mse_by_zero_rate.png
+INPUT ./fig/c_mse_by_zero_rate.png
+INPUT extractbb -B cropbox -O fig/c_mse_by_zero_rate.png
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT ./src/ajairu1_neural-bottan3.ino
+INPUT ./src/ajairu1_neural-bottan3.ino
+INPUT src/ajairu1_neural-bottan3.ino
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/japanese-otf/upnmlminr-h.tfm
+INPUT ./src/csr_float40.ino
+INPUT ./src/csr_float40.ino
+INPUT src/csr_float40.ino
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT ./src/train_L1_normalization.py
+INPUT ./src/train_L1_normalization.py
+INPUT src/train_L1_normalization.py
+INPUT ./src/train_L1_normalization_Pruning+CSR.py
+INPUT ./src/train_L1_normalization_Pruning+CSR.py
+INPUT src/train_L1_normalization_Pruning+CSR.py
+INPUT ./src/train_L1_normalization_CSR+行別適応閾値.py
+INPUT ./src/train_L1_normalization_CSR+行別適応閾値.py
+INPUT src/train_L1_normalization_CSR+行別適応閾値.py
+INPUT ./src/train_L1_normalization_CSR+RGB影響度.py
+INPUT ./src/train_L1_normalization_CSR+RGB影響度.py
+INPUT src/train_L1_normalization_CSR+RGB影響度.py
+INPUT ./src/compile_headers.py
+INPUT ./src/compile_headers.py
+INPUT src/compile_headers.py
+INPUT main.aux
+INPUT ./main.out
+INPUT ./main.out

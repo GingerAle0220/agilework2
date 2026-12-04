@@ -1,0 +1,1188 @@
+\section{はじめに}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth,clip]{fig/カラーセンサー仕組み.png}
+    \caption{フルカラーLEDとフォトトランジスタを用いたカラーセンサーの仕組み}
+    \label{fig:1-1}
+\end{figure}
+カラーセンサーとは光を感知するセンサの一種であり，周囲光をフォトダイオードで受光し，色の三原色である赤（R），緑（G），青（B）のそれぞれの受光量を検出することで対象の色を判別することができるセンサである．物体にRGB成分を持つ光を照射するとその物体が持つ色の色成分が反射する．例えば，赤色の物体では赤色成分の反射が相対的に強く，緑色や青色の成分は比較的弱くなる．カラーセンサーは，このような反射光の特性を利用して対象物の色を判別する\cite{ref:1-1}．本実験ではフルカラーLEDとフォトトランジスタを組み合わせたカラーセンサーを使用する．図\ref{fig:1-1}にその測定原理を示す．この装置ではフルカラーLEDの赤色，緑色，青色を順番に点灯させ，それぞれの照射光に対する反射光をフォトトランジスタで受光する．得られた電気信号をArduinoのA/D変換器で数値化し，3つの測定値をRGBデータとして扱うことで対象物の色を推定する．しかし，実際の測定では周囲光や測定距離，LEDの発光特性，フォトトランジスタの感度特性などの影響を受けるため，取得したRGB値と対象物本来のRGB値との間に誤差が生じる．そこで，測定精度を向上させる方法として本実験ではニューラルネットワークによる色補正を行う．具体的にはカラーセンサーで取得したRGB値を入力，対象物本来のRGB値を教師データとして学習させることで，測定値から本来の色を推定するモデルを構築する．ニューラルネットワークでは隠れ層の次元数を増加させることで，より複雑な入出力関係を表現できる可能性がある．一方，全結合型ニューラルネットワークでは次元数の増加に伴って重みやバイアスの数が増加し，モデルを保存するために必要なメモリ容量も大きくなる．本実験で使用するArduino UNO R4 WiFiにはメモリ容量の制約があり，高次元モデルを実装する際にはパラメータのデータ量を削減することが課題となる．そこで本実験ではニューラルネットワークの隠れ層の次元数を40から最大100まで増加させることを目標とし，モデルのデータ圧縮手法を検討する．非圧縮モデルを比較基準とし，一律閾値，行別適応閾値，RGB出力への影響度の三つの基準で枝刈りを行う．枝刈り後の重みはCSR形式で保存する．モデル容量，Arduinoのメモリ使用量および色補正後の画像のMSEを比較し，限られたメモリで高次元の色補正モデルを実装できるかを明らかにすることを目的とする．
+
+\section{実験の理論}
+\subsection{ニューラルネットワークの構造と学習方法}
+本実験ではカラーセンサーで取得したRGB値と対象物本来のRGB値の関係を学習するため全結合型ニューラルネットワークを使用する．図\ref{fig:2-1}に現在使用しているニューラルネットワークの構成を示す．基準となる40次元モデルは入力層3次元，隠れ層40次元を2層，出力層3次元とする4層構造である．入力層にはカラーセンサーから取得したRGBの三つの測定値を与える．各層では前の層から受け取った値に重みをかけ，バイアスを加えることで次の層への出力を計算する．また，二つの隠れ層には活性化関数としてReLUを適用している．ReLUは入力値が0以下の場合に0を，正の場合に入力値をそのまま出力する関数であり，非線形な関係を学習するために用いられる．一方，出力層にはReLUを適用せず，補正後のRGB値を3次元の連続値として出力する\cite{ref:2-1}．ニューラルネットワークの学習にはPythonの機械学習ライブラリであるPyTorchを使用する．学習用データはカラーセンサーで読み取ったRGB値を入力データ，測定対象となるカラー画像のRGB値を教師データとして構成する．学習プログラムでは3×3画素および6×4画素のカラー画像を使用し，合計33組のRGBデータを学習に用いる．センサーで取得した測定値は黒色と白色の基準値を用いて正規化し，教師データについても各RGB値を255で除算することで，いずれも0から1の範囲に変換する．これにより，入力された測定RGB値から対象物本来のRGB値を推定できるように学習を行う．
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]{fig/nn3883.png}
+    \caption{本実験で用いる全結合型ニューラルネットワークの構成模式図（実際の隠れ層は各40次元であり，図では一部のニューロンを省略している）}
+    \label{fig:2-1}
+\end{figure}
+
+\subsection{次元数とパラメータ数の関係}
+全結合層では出力ニューロンごとに全入力の重みとバイアス1個を持つ．例えばRGBを入力とするニューロン1個では，活性化関数に渡す値を$w_R R+w_G G+w_B B+b$と計算する．このときのパラメータは重み3個とバイアス1個である．第1隠れ層に40個のニューロンがあれば，この組が40組あり$40(3+1)=160$個となる．第2隠れ層では40個の入力を受け取るニューロンが40個あるため$40(40+1)=1{,}640$個となる．出力層には40個の入力を受け取るニューロンが3個あり$3(40+1)=123$個となる．したがって40次元モデルの合計は1,923個である．一般に入力が$m$個で出力が$n$個の全結合層を\texttt{nn.Linear}で実装すると，パラメータ数$P_{\mathrm{layer}}$は式\eqref{eq:2-1}で求められる\cite{ref:2-2}．
+\begin{equation}
+    P_{\mathrm{layer}}=mn+n=(m+1)n
+    \label{eq:2-1}
+\end{equation}
+本実験で使用するニューラルネットワークは入力層3次元，隠れ層$d$次元を2層，出力層3次元から構成される．入力層から第1隠れ層への結合では重みが$3d$個，バイアスが$d$個となる．第1隠れ層から第2隠れ層への結合では重みが$d^2$個，バイアスが$d$個となる．さらに，第2隠れ層から出力層への結合では重みが$3d$個，バイアスが3個となる．以上よりネットワーク全体のパラメータ数$P(d)$は式(\ref{eq:2-2})のように求められる\cite{ref:2-3}．
+\begin{equation}
+    \begin{aligned}
+        P(d)&=(3d+d)+(d^2+d)+(3d+3)\\
+            &=d^2+8d+3
+    \end{aligned}
+    \label{eq:2-2}
+\end{equation}
+式(\ref{eq:2-2})より，パラメータ数は隠れ層の次元数$d$に対して二次的に増加することがわかる．特に，第1隠れ層と第2隠れ層を結ぶ重み行列には$d^2$個のパラメータが存在するため，次元数が大きくなるほどネットワーク全体に占める第2層の重みの割合が増加する．本実験では隠れ層の次元数を40，60，80，100として比較する．学習済みパラメータを32ビット浮動小数点数（float32）で保持するため，1パラメータ当たり4バイトを要する．したがって，圧縮を行わずにすべてのパラメータを保存する場合の理論的なデータ容量$S(d)$は式(\ref{eq:2-3})で表される．
+\begin{equation}
+    S(d)=4P(d)=4(d^2+8d+3)
+    \label{eq:2-3}
+\end{equation}
+表\ref{tab:2-1}に各次元数におけるパラメータ数と理論的なデータ容量を示す．隠れ層の次元数を40から100に増加させた場合，総パラメータ数は1,923個から10,803個となり，約5.6倍に増加する．同様に，パラメータのデータ容量も7,692バイトから43,212バイトへ増加する．特に100次元の場合，第2層の重みだけで10,000個存在し，モデル全体のパラメータ数の大部分を占める．なお，ここで求めたデータ容量は重みとバイアスをfloat32型で保存した場合の理論値であり，実際のプログラムでは配列以外の変数や推論処理に用いるメモリも必要となる．また，コンパイル後のメモリ使用量はデータの配置方法によっても変化する．次節ではArduino UNO R4 WiFiのメモリ仕様と照らし合わせ，高次元モデルの実装においてデータ圧縮が必要となる理由を検討する．
+\begin{table}[H]
+    \centering
+    \caption{隠れ層の次元数とパラメータ数およびデータ容量の関係}
+    \label{tab:2-1}
+    \begin{tabular}{|c|r|r|r|r|}
+        \hline
+        次元数 & 重みの数 & バイアスの数 & 合計 & データ容量 [B] \\
+        \hline
+        40  & 1,840  & 83  & 1,923  & 7,692  \\
+        \hline
+        60  & 3,960  & 123 & 4,083  & 16,332 \\
+        \hline
+        80  & 6,880  & 163 & 7,043  & 28,172 \\
+        \hline
+        100 & 10,600 & 203 & 10,803 & 43,212 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Arduinoのメモリ制約}
+本実験で使用するArduino UNO R4 WiFiはRenesas社製の32ビットマイクロコントローラRA4M1を搭載しており，48 MHzで動作するArm Cortex-M4プロセッサを採用している．Arduinoの公式データシートによるとRA4M1にはプログラムや定数データを保存する256 KBのFlashメモリ，実行時に変数や計算結果などを保持する32 KBのSRAM，および8 KBのデータメモリ（EEPROM）が搭載されている\cite{ref:2-4}．Flashメモリは電源を切っても内容が残り，Arduinoに書き込んだプログラムや初期値を保持する．SRAMは電源を切ると内容が失われ，実行中の変数や計算途中の値を保持する．EEPROMは電源を切っても値が残るため，本実験では測定時に取得した校正値の保存に用いた．本実装のモデルヘッダでは重みとバイアスを書き換え可能な配列として定義している．配列の初期値はFlashに格納され，起動時にSRAMへコピーされる．したがってモデルを動かすには，Flashに初期値を保存できることに加えて，SRAMに配列を置けることが必要となる．前節で求めたように本実験のニューラルネットワークでは隠れ層の次元数を40から100に増加させると，学習済みパラメータの理論的なデータ容量は7,692 Bから43,212 Bへ増加する．100次元モデルのデータ容量はArduino UNO R4 WiFiのSRAM容量である32 KBを上回るため，すべてのパラメータをSRAMに保持する方法ではメモリ容量が不足する．一方，学習済みパラメータを定数データとしてFlashメモリに配置する場合はSRAMへの負担を軽減できる可能性がある．そのため，実際の実装ではパラメータの宣言方法やメモリ配置を確認し，コンパイル時に報告されるFlashメモリおよびSRAMの使用量を測定する必要がある．
+また，本実験のカラーセンサーではニューラルネットワークの推論処理だけでなくRGB LEDの制御，フォトトランジスタからの測定値の取得，黒色および白色の基準値を用いた正規化，読み取ったRGBデータの配列への保存，PPM形式での出力などの処理を行う．これらの処理にもメモリが必要となるためニューラルネットワークのパラメータ以外のデータ容量も考慮しなければならない．特に画像の画素数や隠れ層の次元数が増加すると，計算途中の値を保持する配列などのメモリ使用量も増加する．
+以上より，Arduino UNO R4 WiFi上で高次元ニューラルネットワークを動作させるためには学習済みパラメータの保存方法と実行時のメモリ使用量を考慮する必要がある．本報告では枝刈りとCSR形式を組み合わせてモデル容量を削減し，圧縮前後のメモリ使用量と色補正精度を比較する．
+
+\subsection{PruningとCSR形式}
+Pruning（枝刈り）は学習済みモデルの重みの一部を取り除く手法である\cite{ref:3-1}．実験Bでは第2全結合層の全重みを一次元に並べ，絶対値を小さい順に整列する．重みの個数に目標ゼロ率0.80を掛けて小数点以下を切り捨て，その値を0始まりの添字として閾値$t$を求める．例えば絶対値を整列した結果が$0.02,\,0.05,\,0.10,\,0.30,\,0.40$なら，$0.80\times5=4$より添字4の$0.40$が閾値となる．元の行列で絶対値が$0.40$未満の4個をゼロにし，残りの重みは符号を含めて保持する．閾値と同じ絶対値の重みはすべて残るため，同値が並ぶ場合は実際のゼロ率が目標値からずれることがある．元の重み$w_{ij}$から枝刈り後の重み$w'_{ij}$を求める処理を式\eqref{eq:2-4}に示す．
+\begin{equation}
+w'_{ij}=\begin{cases}
+0 & (|w_{ij}|<t),\\
+w_{ij} & (|w_{ij}|\geq t).
+\end{cases}
+\label{eq:2-4}
+\end{equation}
+枝刈り後の行列をCSR形式に変換した．図\ref{fig:2-2}に密行列とCOO・CSR形式の格納方法を示す．COO形式は非ゼロ要素ごとに値と行・列の番号を保存する．CSR形式では値と列番号を行順に並べ，各行の先頭位置を行ポインタに保存する\cite{ref:3-3,ref:3-4}．行ポインタには全非ゼロ要素の直後を示す値も入るため，その長さは$d+1$である．例えば3行の行列で行ポインタが$[0,2,2,5]$の場合，第1行は添字0と1，第2行は空，第3行は添字2から4を使用する．値と列番号はCOOとCSRで共通であり，この例ではCOOが保持する5個の行番号をCSRの4個の行境界で表せる．
+本実装では非ゼロ重みを4 B，列番号を1 B，行ポインタを2 Bで保存した．非ゼロ要素数を$N_{\mathrm{nz}}$とすると，CSR化した第2全結合層の重みの容量は式\eqref{eq:2-5}になる．
+\begin{equation}
+S_{\mathrm{CSR}}=5N_{\mathrm{nz}}+2(d+1)\quad [\mathrm{B}]
+\label{eq:2-5}
+\end{equation}
+100次元では$N_{\mathrm{nz}}=2{,}000$である．行番号を1 Bで保持するCOOの行情報は2,000 Bとなり，CSRの行ポインタは202 Bで済む．値と列番号の容量は共通であるため，この条件ではCOOより1,798 B削減できる．また，CSRでは隣り合う行ポインタから各行の積和に使う範囲を直接指定できる．この二点から本実装にはCSR形式を採用した．
+\begin{figure}[H]
+\centering
+\includegraphics[width=.82\linewidth]{fig/COOCSR.png}
+\caption{密行列とCOO・CSR形式における要素の格納方法}
+\label{fig:2-2}
+\end{figure}
+
+\clearpage
+\subsection{適応的な枝刈り基準}
+\subsubsection{行別適応閾値}
+実験Cでは，第2全結合層の重み行列の各行が出力側の一つのニューロンに対応することに着目する．行によって重みの絶対値の分布が異なるため，全行に一律の閾値を適用すると絶対値の小さい重みが集まる行では接続がまとめて削除されることがある．$i$行目の閾値$t_i$を式\eqref{eq:2-6}で求め，$|w_{ij}|<t_i$を満たす重みをゼロにする．
+\begin{equation}
+t_i=\alpha\max_j |w_{ij}|
+\label{eq:2-6}
+\end{equation}
+ここで$w_{ij}$は$i$行$j$列の重み，$\alpha$は全行に共通する閾値の調整係数である．例えば行の最大絶対値が0.80と0.08で$\alpha=0.25$の場合，閾値はそれぞれ0.20と0.02になる．
+
+\subsubsection{RGB出力への影響度}
+実験Dでは，第2全結合層の重みを一つずつ一時的にゼロにし，学習用RGBに対する推定誤差の変化を調べる．元の重み行列を$W$，対象の重み$w_{ij}$だけをゼロにした行列を$W^{(ij)}$とすると，重みの影響度$I_{ij}$は式\eqref{eq:2-7}で表される．
+\begin{equation}
+I_{ij}=\mathrm{MSE}(W^{(ij)})-\mathrm{MSE}(W)
+\label{eq:2-7}
+\end{equation}
+$\mathrm{MSE}(W)$は元のモデルのRGB推定MSEを表す．影響度の小さい重みから削除すれば，単独で削除したときに学習用RGBの誤差が増えにくい重みを優先できる．複数の重みを同時に削除したときの誤差は，枝刈り後のモデルを用いて評価する．
+
+\subsection{PythonとArduinoにおける実装}
+Pythonでは学習済みモデルの重みとバイアスから，Arduinoの推論に使うヘッダを生成した．実験Aでは全配列を保存した．実験B\UTF{FF5E}Dでは第2全結合層の重みを枝刈りした．ここでゼロ率とは，枝刈り後に第2全結合層の重み全体に占めるゼロの割合である．Bは絶対値の小さい重みを一律の閾値で選んだ．Cは各重みの絶対値を行の最大絶対値で割った値から，目標ゼロ率に対応する調整係数を決めた．Dは式\eqref{eq:2-7}で求めた影響度の昇順に重みを選んだ．枝刈り後の重みはCSRの非ゼロ値，列番号，行ポインタとして保存した．第1全結合層と出力層の重みおよび全層のバイアスはそのまま保存した．
+Arduinoでは校正済みのRGBを入力として色補正を行った．B\UTF{FF5E}Dは同じCSR推論処理を使う．第2全結合層では行ポインタで各行の非ゼロ重みの範囲を求め，列番号に対応する第1隠れ層の出力との積をバイアスに加える．出力層で補正後のRGBを求め，測定画像をPPM形式で出力した．Arduinoの実装をソースコード\ref{lst:9-1}と\ref{lst:9-2}に示す．B\UTF{FF5E}Dのヘッダ生成処理をソースコード\ref{lst:9-3}，\ref{lst:9-6}，\ref{lst:9-7}に示す．
+
+\section{実験方法}
+\subsection{実験装置および開発環境}
+Arduino UNO R4 WiFiにフルカラーLEDとフォトトランジスタを接続した．回路図を図\ref{fig:3-1}に，装置の外観を図\ref{fig:3-2}に示す．D2を校正値の取得，D3を画素の記録，追加したD4を直前の画素の取り消しに用いた．測定時はセンサーとLEDの周囲を黒画用紙で覆い，各色の点灯後に50 ms待ってから受光量を取得した．PCにはMac（Apple M4 Pro）を使用した．学習と圧縮はPythonのPyTorchで行い，書込みとシリアル通信にはArduino IDEを使用した．
+表\ref{tab:3-1}に使用部品を，表\ref{tab:3-2}にArduinoの使用ピンと接続先を示す．
+\begin{table}[H]
+    \centering
+    \caption{本実験で使用する部品表}
+    \label{tab:3-1}
+    \begin{tabular}{|l|c|p{6.5cm}|}
+        \hline
+        部品名 & 数量 & 型番・仕様 \\
+        \hline
+        マイコンボード & 1 & Arduino UNO R4 WiFi \\
+        \hline
+        ブレッドボード & 1 & 165401020E \\
+        \hline
+        USB Type-C通信ケーブル & 1 & PCとの通信・給電用 \\
+        \hline
+        ジャンパーワイヤ & 1式 & 165012000E \\
+        \hline
+        コネクタ付きケーブル & 1式 & SUNHOKEY製，20 cm，40P，オス・オス \\
+        \hline
+        フルカラーLED & 1 & OSTA5131A \\
+        \hline
+        フォトトランジスタ & 1 & NJL7302L-F3 \\
+        \hline
+        タクトスイッチ（赤） & 1 & 押しボタン式 \\
+        \hline
+        タクトスイッチ（青） & 1 & 押しボタン式 \\
+        \hline
+        タクトスイッチ（黒） & 1 & 押しボタン式 \\
+        \hline
+        炭素皮膜抵抗 & 3 & $330\,\mathrm{\Omega}$ \\
+        \hline
+        炭素皮膜抵抗 & 1 & $1\,\mathrm{k\Omega}$ \\
+        \hline
+        炭素皮膜抵抗 & 3 & $10\,\mathrm{k\Omega}$ \\
+        \hline
+        黒画用紙 & 1式 & LEDと受光部の遮光用 \\
+        \hline
+    \end{tabular}
+\end{table}
+\begin{table}[H]
+    \centering
+    \caption{Arduinoの使用ピンと接続先}
+    \label{tab:3-2}
+    \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{1.4cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{2.5cm}|X|}
+        \hline
+        \textbf{使用ピン} & \textbf{接続先} & \textbf{部品} & \textbf{備考} \\
+        \hline
+        D7 & 青色LED & R1 & 青色LEDの点灯制御に使用する．R1は330 $\Omega$の電流制限抵抗である． \\
+        \hline
+        D6 & 緑色LED & R2 & 緑色LEDの点灯制御に使用する．R2は330 $\Omega$の電流制限抵抗である． \\
+        \hline
+        D8 & 赤色LED & R3 & 赤色LEDの点灯制御に使用する．R3は330 $\Omega$の電流制限抵抗である． \\
+        \hline
+        A0 & 受光回路の出力 & Q1，R4 & フォトトランジスタの出力をA/D変換する．R4は1 k$\Omega$である． \\
+        \hline
+        D3 & RGB測定用スイッチ & S1，R5 & 測定値の記録に使用する．R5は10 k$\Omega$である． \\
+        \hline
+        D2 & キャリブレーション用スイッチ & S2，R6 & 黒色および白色の基準値の取得に使用する．R6は10 k$\Omega$である． \\
+        \hline
+        D4 & 取消用スイッチ & S3，R7 & 直前の画素記録を取り消す．R7は10 k$\Omega$である． \\
+        \hline
+        3.3V & 電源ライン & 受光・スイッチ回路 & 回路図に示した3.3V電源ラインに接続する． \\
+        \hline
+        GND & GNDライン & 各電子部品 & 回路全体の基準電位として使用する． \\
+        \hline
+        USB & PC & USB Type-C通信ケーブル & 電源供給，プログラムの書き込みおよびシリアル通信に使用する． \\
+        \hline
+    \end{tabularx}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\linewidth]{fig/kairozu.pdf}
+\caption{自作カラーセンサーの回路図}
+\label{fig:3-1}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.57\linewidth]{fig/kairo1.jpg}
+\caption{3ボタンと遮光部を備えた自作カラーセンサー}
+\label{fig:3-2}
+\end{figure}
+
+\subsection{学習用データの取得と前処理}
+黒色と白色の基準を各3回測定し，RGB成分ごとにその平均を校正値とした．成分$c$の測定値を$x_c$，黒基準を$b_c$，白基準を$h_c$とすると，NNに入力する正規化値は式\eqref{eq:3-1}で求められる．
+\begin{equation}
+x'_c=\operatorname{clip}\left(\frac{x_c-b_c}{h_c-b_c},\,0,\,1\right)
+\label{eq:3-1}
+\end{equation}
+白基準と黒基準の差が正でない場合は校正をやり直した．測定後はRGB値をテキスト形式のPPM（P3）として出力した．当初は測定ごとに黒と白の基準を取り直していた．基準値のわずかな変化でも式\eqref{eq:3-1}で得るRGB値が変わり，測定回によってMSEが大きく変動した．校正条件をそろえて比較するため，測定環境ごとに校正を行い，妥当な基準値が得られた時点で\texttt{SAVE}を使ってEEPROMに保存するようにした．同じ環境での繰り返し測定にはこの校正値を再利用する．起動時に保存値を読み込み，必要に応じて\texttt{COPY}で控えた値を\texttt{RESTORE}で復元する．シリアル入力の\texttt{RESET}で校正値を保持したまま画像サイズの入力へ戻り，D4で取り消した画素は同じ位置を再測定した．
+学習には遮光あり・50 msで取得した校正のみの3$\times$3と6$\times$4のPPMを用いた．図\ref{fig:3-3}に印刷元の見本と学習に使った測定データを示す．センサーで得たRGBを入力，対応する印刷元のRGBを教師とした．いずれもPPMの成分値を255で除して0から1に正規化した．ノートブックの学習入力には測定PPMから作成した小数第2位までの値を使用した．各圧縮条件で同じ学習用PPMに由来する入力を用いた．
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{.47\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=50mm,keepaspectratio]{fig/学習用データ見本.pdf}
+\subcaption{印刷元の見本}
+\end{minipage}\hspace{.02\linewidth}%
+\begin{minipage}[t]{.47\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=50mm,keepaspectratio]{fig/学習用データ.pdf}
+\subcaption{学習に用いた校正後の測定画像}
+\end{minipage}
+\caption{学習用色票の見本と測定データ（3$\times$3および6$\times$4）}
+\label{fig:3-3}
+\end{figure}
+
+\subsection{ニューラルネットワークの学習と基準モデルの作成}
+学習条件を表\ref{tab:3-3}に示す．出力と教師RGBとの平均二乗誤差に重みのL1正則化項を加えた値を損失とした．学習後のパラメータをC++配列へ変換してArduino用ヘッダを作成した．実験AではPCで学習した40次元モデルの重みとバイアスを非圧縮のC++ヘッダに書き出し，そのヘッダをArduinoのスケッチに組み込んで実機測定を行った．実験Bは各次元の学習済みモデルの第2全結合層に枝刈りを適用した．
+\begin{table}[H]
+\centering
+\caption{ニューラルネットワークの学習条件}
+\label{tab:3-3}
+\begin{tabular}{|l|l|}
+\hline
+項目 & 設定 \\
+\hline
+モデル構成 & $3\rightarrow d\rightarrow d\rightarrow3$ \\
+\hline
+隠れ層の次元数 & 40，60，80，100 \\
+\hline
+隠れ層の活性化関数 & ReLU \\
+\hline
+学習データ数 & 33組（3$\times$3の9組と6$\times$4の24組） \\
+\hline
+損失関数 & MSE＋L1正則化（係数$10^{-6}$） \\
+\hline
+最適化手法・学習率 & Adam，0.01 \\
+\hline
+学習回数 & 50,000エポック \\
+\hline
+重みとバイアスの型 & float32 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{実験区分と比較条件}
+実施した実験A\UTF{FF5E}Dの方式と比較目的を表\ref{tab:3-4}に示す．実験Aを実測の比較基準とした．実験B\UTF{FF5E}Dの主比較では40・60・80・100次元の第2全結合層を対象とし，目標ゼロ率を80\%にそろえた．実験Cでは40次元でゼロ率20・40・60\%も測定した．
+\begin{table}[H]
+\centering
+\caption{実施した圧縮方式と比較目的}
+\label{tab:3-4}
+\begin{tabularx}{\linewidth}{|c|l|X|}
+\hline
+区分 & 方式 & 比較目的 \\ \hline
+A & 非圧縮 & モデル容量，メモリ使用量および色補正精度の比較基準とする． \\ \hline
+B & Pruning＋CSR & 全行に共通の閾値を適用し，枝刈りとCSRによる容量削減を評価する． \\ \hline
+C & CSR＋行別適応閾値 & 各行の最大絶対値に比例した閾値を用い，一律閾値方式と比較する． \\ \hline
+D & CSR＋RGB影響度 & 重みを一つずつゼロにしたときの学習データのRGB推定MSEの変化から枝刈り対象を選ぶ． \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{評価指標と評価手法}
+\subsection{評価指標の設定}
+実験計画書で設定したMOE（有効性の評価指標）と設定理由を表\ref{tab:4-1}に示す．MOE-2の10\%は，圧縮後に許容するMSEの増加を定めた本実験の工学的な目標である．MOE-3の容量基準は，非圧縮60次元のコンパイルに成功したときの静的SRAM使用量を用いた．MOEの達成を確認するための測定項目を表\ref{tab:4-2}に示す．
+\begin{table}[H]
+\centering
+\caption{計画書で設定したMOEと設定理由}
+\label{tab:4-1}
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline
+指標 & 達成条件 & 設定理由 \\
+\hline
+MOE-1 & 最大100次元を目標とし，書込み，推論および画像出力を正常に行えること & 高次元化した色補正NNを実機で扱うという実験目的に対応する．\\
+\hline
+MOE-2 & 同一次元・同じ色票で平均MSEが非圧縮版の1.10倍以下 & 圧縮による精度低下と容量削減の両立を目的に，平均MSEの増加を10\%まで許容する．\\
+\hline
+MOE-3 & 100次元圧縮版の静的SRAM使用量23,224 B以下，かつ8$\times$8画素の一連の処理が正常動作すること & Arduino向けスケッチのコンパイルに成功した60次元非圧縮版の静的SRAM使用量を基準とする．\\
+\hline
+\end{tabularx}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{計測項目と対応するMOE}
+\label{tab:4-2}
+\begin{tabularx}{\linewidth}{|l|l|X|l|}
+\hline
+指標 & 計測項目 & 計測・確認内容 & 対応 \\
+\hline
+MOP-A & 実装可否・画像出力 & コンパイルの成否と実機での書込み，推論および画像出力 & MOE-1 \\
+\hline
+MOP-B & 教師RGBに対するMSE & 画像サイズ別にMSEを求めて非圧縮版と比較 & MOE-2 \\
+\hline
+MOP-C & モデル容量・容量削減率 & 全層の重みとバイアス，CSRの列番号と行ポインタを集計 & MOE-3 \\
+\hline
+MOP-D & メモリ使用量・実機動作 & Flash・静的SRAMの使用量と8$\times$8画像の出力を確認 & MOE-3 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{推論性能の測定}
+印刷した色票を左上から行順に測り，NNで補正したRGB値をPPMに記録した．3$\times$3には学習に含まれる色を測り直した色票を使用し，8$\times$8には学習用データに含めなかった色票を使用した．8$\times$8の見本を図\ref{fig:4-1}に示す．
+平均二乗誤差（MSE）は誤差を二乗して平均した値である\cite{ref:4-1}．本実験では測定画像の補正値$\hat y_{pc}$と印刷元画像のRGB値$y_{pc}$の差を誤差とした．$N$画素についてR，G，Bの各成分を比較するため，式\eqref{eq:4-1}では二乗誤差の和を$3N$で除した．
+\begin{equation}
+\mathrm{MSE}=\frac{1}{3N}\sum_{p=1}^{N}
+\sum_{c\in\{R,G,B\}}(\hat y_{pc}-y_{pc})^2
+\label{eq:4-1}
+\end{equation}
+計画書の正式尺度はRGB 0〜1である．結果の表と図では測定PPMと対応するようRGB 0〜255のMSEを示す．各値を$255^2$で除すると正式尺度に換算でき，比率はどちらの尺度でも同じである．複数回の測定は画像ごとにMSEを計算してから算術平均した．実験Aは3$\times$3と8$\times$8を各5回，実験B\UTF{FF5E}Dのゼロ率80\%では各次元で3$\times$3を5回，8$\times$8を1回測定した．8$\times$8の実験B\UTF{FF5E}Dは1回の観測値を示す．
+\begin{figure}[H]
+\centering
+\includegraphics[width=.34\linewidth]{fig/reference_image4_rgb_large.png}
+\caption{評価用の8$\times$8色票の印刷元画像}
+\label{fig:4-1}
+\end{figure}
+
+\subsection{モデル容量とArduinoのメモリ使用量}
+モデル容量は式\eqref{eq:2-3}および式\eqref{eq:2-5}を用い，圧縮版では残りの層の重みと全層のバイアスも加えた．同一次元の非圧縮容量$S_{\mathrm{dense}}$に対する容量削減率$R$は式\eqref{eq:4-2}で求めた．
+\begin{equation}
+R=100\left(1-\frac{S_{\mathrm{model}}}{S_{\mathrm{dense}}}\right)\quad [\%]
+\label{eq:4-2}
+\end{equation}
+計画書では，非圧縮60次元のモデル容量16,332 Bに100次元版のモデル容量を収めると仮定し，$100(1-16{,}332/43{,}212)\simeq62.2\%$を削減率の設計目安とした．
+コンパイル容量の測定では，Pythonが一時フォルダにスケッチを作り，指定した次元のヘッダを組み込んだ．Arduino CLIでUNO R4 WiFi向けにコンパイルし，JSON出力からFlashと静的SRAMの使用量および上限を取得した．コンパイル成否もCSVに記録した．計測用のPythonコードをソースコード\ref{lst:9-4}に示す．静的SRAMにはモデル以外の静的データも含まれる．実行時に確保する画像配列やスタックの使用量はコンパイルの表示値とは別に扱った．
+
+\section{実験結果}
+\subsection{実験Aの非圧縮モデル}
+40・60・80次元の非圧縮モデルをArduino UNO R4 WiFi向けにコンパイルした．表\ref{tab:5-1}に非圧縮モデルのコンパイル結果を示す．40・60次元ではコンパイルに成功し，80次元ではSRAM不足で失敗した．80次元のモデル容量は28,172 Bで，SRAMの上限32,768 Bとの差は4,596 Bである．60次元でモデル容量を除いた静的使用量は6,892 Bであり，同程度の領域を必要とする80次元では上限を超える．
+実機の色票測定は40次元で行った．3$\times$3の平均MSEは475.54，8$\times$8の平均MSEは3,577.74であった．それぞれの最小・最大MSEの測定画像を図\ref{fig:5-1}と図\ref{fig:5-2}に示す．
+\begin{table}[H]
+\centering
+\caption{実験Aのモデル容量とコンパイル結果}
+\label{tab:5-1}
+\begin{tabular}{|r|r|r|r|l|}
+\hline
+次元 & モデル容量 [B] & Flash [B] & 静的SRAM [B] & 結果 \\
+\hline
+40 & 7,692 & 67,748 & 14,584 & 成功 \\
+\hline
+60 & 16,332 & 76,388 & 23,224 & 成功 \\
+\hline
+80 & 28,172 & --- & --- & SRAM不足 \\
+\hline
+上限 & --- & 262,144 & 32,768 & --- \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-1-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-1-2.png}
+\caption{最小MSE（177.63）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-1-3.png}
+\caption{最大MSE（621.44）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-1}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-2-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-2-2.png}
+\caption{最小MSE（1,798.59）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-2-3.png}
+\caption{最大MSE（4,228.27）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-2}
+\end{figure}
+
+\subsection{実験BのPruning＋CSRモデル}
+第2全結合層の重みのゼロ率は各次元で80\%であり，40・60・80・100次元のすべてでコンパイルに成功した．表\ref{tab:5-2}にモデル容量とコンパイル時のメモリ使用量を示す．100次元版のモデル容量は13,414 Bで，非圧縮の理論値43,212 Bから68.96\%削減された．静的SRAMは20,864 Bであった．実測MSEを表\ref{tab:5-3}に示す．40次元はAとBが同一次元であるが，ヘッダの照合ではAの重みとバイアスがBの枝刈り元と異なっていた．60次元以上のBについてはAの40次元版を実測の比較基準とした．
+\begin{table}[H]
+\centering
+\caption{実験Bのモデル容量とコンパイル時のメモリ使用量}
+\label{tab:5-2}
+\small
+\begin{tabular}{|r|r|r|r|r|r|}
+\hline
+次元 & 非圧縮 [B] & 圧縮後 [B] & 削減率 [\%] & Flash [B] & 静的SRAM [B] \\
+\hline
+40 & 7,692 & 2,974 & 61.34 & 75,036 & 10,424 \\
+\hline
+60 & 16,332 & 5,654 & 65.38 & 77,716 & 13,104 \\
+\hline
+80 & 28,172 & 9,134 & 67.58 & 81,212 & 16,584 \\
+\hline
+100 & 43,212 & 13,414 & 68.96 & 85,492 & 20,864 \\
+\hline
+上限 & --- & --- & --- & 262,144 & 32,768 \\
+\hline
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{実験Aと実験Bの測定画像のMSE}
+\label{tab:5-3}
+\begin{tabular}{|l|r|r|}
+\hline
+条件 & 3$\times$3の平均MSE（5回） & 8$\times$8のMSE \\
+\hline
+\rowcolor[gray]{0.93} A 40次元 & 475.54 & 3,577.74（5回平均） \\
+\hline
+B 40次元 & 742.14 & 1,261.13（1回） \\
+\hline
+B 60次元 & 841.36 & 2,165.39（1回） \\
+\hline
+B 80次元 & 1,099.64 & 890.79（1回） \\
+\hline
+B 100次元 & 1,310.46 & 2,474.86（1回） \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{40次元の測定結果}
+3$\times$3の平均MSEは742.14であった．8$\times$8のMSEは1,261.13であった．同一次元の非圧縮モデルに対する容量削減率は61.34\%である．図\ref{fig:5-3}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-4}に8$\times$8の測定画像を示す．
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-2.png}
+\caption{最小MSE（342.19）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-3.png}
+\caption{最大MSE（1,184.00）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-3}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-2.png}
+\caption{測定結果（1,261.13）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-4}
+\end{figure}
+
+\subsubsection{60次元の測定結果}
+3$\times$3の平均MSEは841.36であった．8$\times$8のMSEは2,165.39であった．同一次元の非圧縮モデルに対する容量削減率は65.38\%である．図\ref{fig:5-5}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-6}に8$\times$8の測定画像を示す．
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-5-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-5-2.png}
+\caption{最小MSE（646.96）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-5-3.png}
+\caption{最大MSE（1,000.33）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-5}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-6-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-6-2.png}
+\caption{測定結果（2,165.39）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-6}
+\end{figure}
+
+\subsubsection{80次元の測定結果}
+3$\times$3の平均MSEは1,099.64であった．8$\times$8のMSEは890.79であった．同一次元の非圧縮モデルに対する容量削減率は67.58\%である．図\ref{fig:5-7}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-8}に8$\times$8の測定画像を示す．
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-7-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-7-2.png}
+\caption{最小MSE（704.26）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-7-3.png}
+\caption{最大MSE（1,326.04）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-7}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-8-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-8-2.png}
+\caption{測定結果（890.79）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-8}
+\end{figure}
+
+\subsubsection{100次元の測定結果}
+3$\times$3の平均MSEは1,310.46であった．8$\times$8のMSEは2,474.86であった．同一次元の非圧縮モデルに対する容量削減率は68.96\%である．図\ref{fig:5-9}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-10}に8$\times$8の測定画像を示す．
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-9-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-9-2.png}
+\caption{最小MSE（1,093.37）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-9-3.png}
+\caption{最大MSE（1,501.37）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-9}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-10-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-10-2.png}
+\caption{測定結果（2,474.86）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-10}
+\end{figure}
+
+\subsection{実験CのCSR＋行別適応閾値モデル}
+
+ゼロ率80\%の40・60・80・100次元ですべてコンパイルに成功した．表\ref{tab:5-4}に容量とメモリ使用量を示す．表\ref{tab:5-5}には実験Aの40次元を実測の比較基準として色票別のMSEを示す．
+
+\begin{table}[H]
+\centering
+\caption{実験Cのモデル容量とコンパイル時のメモリ使用量}
+\label{tab:5-4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+次元 & モデル [B] & 削減率 [\%] & Flash [B] & 静的SRAM [B] \\ \hline
+40 & 2,974 & 61.34 & 75,036 & 10,424 \\ \hline
+60 & 5,654 & 65.38 & 77,716 & 13,104 \\ \hline
+80 & 9,134 & 67.58 & 81,212 & 16,584 \\ \hline
+100 & 13,414 & 68.96 & 85,492 & 20,864 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{実験Aと実験Cの測定画像のMSE}
+\label{tab:5-5}
+\begin{tabular}{|l|r|r|}
+\hline
+条件 & 3$\times$3の平均MSE（5回） & 8$\times$8のMSE \\
+\hline
+\rowcolor[gray]{0.93} A 40次元 & 475.54 & 3,577.74（5回平均） \\
+\hline
+C 40次元 & 6,698.59 & 5,863.88（1回） \\ \hline
+C 60次元 & 4,618.96 & 4,244.08（1回） \\ \hline
+C 80次元 & 4,655.46 & 3,665.36（1回） \\ \hline
+C 100次元 & 1,864.91 & 2,508.20（1回） \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection{40次元の測定結果}
+
+3$\times$3の平均MSEは6,698.59，8$\times$8のMSEは5,863.88であった．同一次元の非圧縮モデルに対する容量削減率は61.34\%である．図\ref{fig:5-11}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-12}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-40-min.png}
+\caption{最小MSE（5,655.48）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-40-max.png}
+\caption{最大MSE（7,123.19）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-11}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-40-8.png}
+\caption{測定結果（5,863.88）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-12}
+\end{figure}
+
+\subsubsection{60次元の測定結果}
+
+3$\times$3の平均MSEは4,618.96，8$\times$8のMSEは4,244.08であった．同一次元の非圧縮モデルに対する容量削減率は65.38\%である．図\ref{fig:5-13}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-14}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-60-min.png}
+\caption{最小MSE（2,245.93）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-60-max.png}
+\caption{最大MSE（9,599.89）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-13}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-60-8.png}
+\caption{測定結果（4,244.08）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-14}
+\end{figure}
+
+\subsubsection{80次元の測定結果}
+
+3$\times$3の平均MSEは4,655.46，8$\times$8のMSEは3,665.36であった．同一次元の非圧縮モデルに対する容量削減率は67.58\%である．図\ref{fig:5-15}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-16}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-80-min.png}
+\caption{最小MSE（4,301.59）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-80-max.png}
+\caption{最大MSE（5,382.74）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-15}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-80-8.png}
+\caption{測定結果（3,665.36）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-16}
+\end{figure}
+
+\subsubsection{100次元の測定結果}
+
+3$\times$3の平均MSEは1,864.91，8$\times$8のMSEは2,508.20であった．同一次元の非圧縮モデルに対する容量削減率は68.96\%である．図\ref{fig:5-17}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-18}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-100-min.png}
+\caption{最小MSE（1,626.89）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-100-max.png}
+\caption{最大MSE（2,007.07）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-17}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-100-8.png}
+\caption{測定結果（2,508.20）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-18}
+\end{figure}
+
+\subsubsection{40次元におけるゼロ率別の測定結果}
+
+40次元ではゼロ率を20・40・60・80\%に変え，3$\times$3色票を測定した．表\ref{tab:5-6}に各条件の測定回数と平均MSEを示す．平均MSEは20\%の1,432.47から80\%の6,698.59まで増加した．図\ref{fig:5-19}には各条件でMSEが最小となった画像を示す．
+
+\begin{table}[H]
+\centering
+\caption{実験Cの40次元におけるゼロ率と3×3のMSE}
+\label{tab:5-6}
+\begin{tabular}{|c|c|c|}
+\hline
+ゼロ率 [\%] & 測定回数 & 平均MSE \\ \hline
+20 & 5 & 1,432.47 \\ \hline
+40 & 3 & 1,915.05 \\ \hline
+60 & 3 & 3,170.06 \\ \hline
+80 & 5 & 6,698.59 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.175\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}%
+\hspace{.018\linewidth}%
+\begin{subfigure}[t]{.175\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-z20.png}
+\caption{20\%（726.93）}
+\end{subfigure}%
+\hspace{.018\linewidth}%
+\begin{subfigure}[t]{.175\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-z40.png}
+\caption{40\%（1,000.70）}
+\end{subfigure}%
+\hspace{.018\linewidth}%
+\begin{subfigure}[t]{.175\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-z60.png}
+\caption{60\%（2,410.67）}
+\end{subfigure}%
+\hspace{.018\linewidth}%
+\begin{subfigure}[t]{.175\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-C-z80.png}
+\caption{80\%（5,655.48）}
+\end{subfigure}%
+\caption{40次元のゼロ率別の3$\times$3測定画像（各条件の最小MSE）}
+\label{fig:5-19}
+\end{figure}
+
+\subsection{実験DのCSR＋RGB影響度モデル}
+
+ゼロ率80\%の40・60・80・100次元ですべてコンパイルに成功した．表\ref{tab:5-7}に容量とメモリ使用量を示す．表\ref{tab:5-8}には実験Aの40次元を実測の比較基準として色票別のMSEを示す．
+
+\begin{table}[H]
+\centering
+\caption{実験Dのモデル容量とコンパイル時のメモリ使用量}
+\label{tab:5-7}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+次元 & モデル [B] & 削減率 [\%] & Flash [B] & 静的SRAM [B] \\ \hline
+40 & 2,974 & 61.34 & 75,036 & 10,424 \\ \hline
+60 & 5,654 & 65.38 & 77,716 & 13,104 \\ \hline
+80 & 9,134 & 67.58 & 81,212 & 16,584 \\ \hline
+100 & 13,414 & 68.96 & 85,492 & 20,864 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{実験Aと実験Dの測定画像のMSE}
+\label{tab:5-8}
+\begin{tabular}{|l|r|r|}
+\hline
+条件 & 3$\times$3の平均MSE（5回） & 8$\times$8のMSE \\
+\hline
+\rowcolor[gray]{0.93} A 40次元 & 475.54 & 3,577.74（5回平均） \\
+\hline
+D 40次元 & 807.53 & 846.58（1回） \\ \hline
+D 60次元 & 861.94 & 1,497.88（1回） \\ \hline
+D 80次元 & 379.73 & 810.47（1回） \\ \hline
+D 100次元 & 824.06 & 1,767.52（1回） \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection{40次元の測定結果}
+
+3$\times$3の平均MSEは807.53，8$\times$8のMSEは846.58であった．同一次元の非圧縮モデルに対する容量削減率は61.34\%である．図\ref{fig:5-20}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-21}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-40-min.png}
+\caption{最小MSE（380.93）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-40-max.png}
+\caption{最大MSE（1,385.44）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-20}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-40-8.png}
+\caption{測定結果（846.58）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-21}
+\end{figure}
+
+\subsubsection{60次元の測定結果}
+
+3$\times$3の平均MSEは861.94，8$\times$8のMSEは1,497.88であった．同一次元の非圧縮モデルに対する容量削減率は65.38\%である．図\ref{fig:5-22}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-23}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-60-min.png}
+\caption{最小MSE（482.67）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-60-max.png}
+\caption{最大MSE（1,713.30）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-22}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-60-8.png}
+\caption{測定結果（1,497.88）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-23}
+\end{figure}
+
+\subsubsection{80次元の測定結果}
+
+3$\times$3の平均MSEは379.73，8$\times$8のMSEは810.47であった．同一次元の非圧縮モデルに対する容量削減率は67.58\%である．図\ref{fig:5-24}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-25}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-80-min.png}
+\caption{最小MSE（274.19）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-80-max.png}
+\caption{最大MSE（684.33）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-24}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-80-8.png}
+\caption{測定結果（810.47）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-25}
+\end{figure}
+
+\subsubsection{100次元の測定結果}
+
+3$\times$3の平均MSEは824.06，8$\times$8のMSEは1,767.52であった．同一次元の非圧縮モデルに対する容量削減率は68.96\%である．図\ref{fig:5-26}に3$\times$3の最小・最大MSEの画像を示す．図\ref{fig:5-27}に8$\times$8の測定画像を示す．
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-3-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-100-min.png}
+\caption{最小MSE（199.67）}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-100-max.png}
+\caption{最大MSE（1,224.93）}
+\end{subfigure}
+\caption{3$\times$3色票の測定画像と印刷元画像の比較}
+\label{fig:5-26}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-4-1.png}
+\caption{印刷元の見本}
+\end{subfigure}
+\hspace{.048\linewidth}%
+\begin{subfigure}[t]{.28\linewidth}
+\centering
+\includegraphics[width=.85\linewidth]{fig/result-D-100-8.png}
+\caption{測定結果（1,767.52）}
+\end{subfigure}
+\caption{8$\times$8色票の測定画像と印刷元画像の比較}
+\label{fig:5-27}
+\end{figure}
+
+\section{考察}
+\subsection{MOEの達成状況}
+実験B・C・Dは100次元で実機の推論と8$\times$8のPPM出力まで行えたことから，MOE-1を達成した．また，100次元の静的SRAM使用量は3方式とも20,864 Bであり，23,224 Bの基準を2,360 B下回ったため，MOE-3も達成した．いずれも第2全結合層の重み10,000個から2,000個を残し，同じ型のCSR配列で保存した．残す重みの位置が異なっても配列の要素数が同じであるため，モデル容量は3方式とも13,414 Bとなった．実機に搭載できなかった非圧縮80次元に対し，圧縮後は100次元まで動作を確認できた．
+MOE-2では両色票の平均MSEの増加を10\%以内とした．実測した非圧縮40次元の3$\times$3の平均MSEから求めた上限は523.09であり，B・C・Dの40次元はいずれもこの値を上回った．したがって，40次元の実測比較では両色票での精度維持を確認できなかった．60次元以上は同一次元の非圧縮版の実測MSEがないため，MOE-2は判定できない．
+
+\subsection{圧縮方式ごとの色補正精度}
+\noindent\begin{minipage}{\linewidth}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.93\linewidth]{fig/mse_by_dimension.png}
+\caption{ゼロ率80\%における方式別・次元別のMSE}
+\label{fig:6-1}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.65\linewidth]{fig/c_mse_by_zero_rate.png}
+\caption{実験Cの40次元におけるゼロ率と3$\times$3のMSE}
+\label{fig:6-2}
+\end{figure}
+\end{minipage}
+
+図\ref{fig:6-1}に示すように，ゼロ率80\%で残す重みの個数をそろえた場合でも，枝刈りの方式によってMSEに差が生じた．3$\times$3の色票では，実験BのMSEは次元数の増加に伴って大きくなった．実験Cでは100次元で40次元より約72\%低下したが，同じ100次元で比較するとB・Dより大きかった．実験Dは80次元で3$\times$3と8$\times$8のMSEがともに最小となり，100次元では再び増加した．この結果から，次元数を増やしたときの精度の変化は，どの基準で重みを残すかによって異なることが分かる．
+
+実験Cの40次元では，図\ref{fig:6-2}に示すように，ゼロ率を20\%から80\%に上げると3$\times$3の平均MSEが1,432.47から6,698.59に増加した．80\%では測定した5回すべてで，20・40・60\%のどの測定よりもMSEが大きかった．行別適応閾値は，各重みの絶対値をその行の最大絶対値と比較して削除対象を決める．例えば，最大絶対値が大きい行では，ある重みの絶対値が他の行にある重みより大きくても，行内での比率が小さければ削除されることがある．この基準では，その重みを通る入力がどの色で強く現れるかや，削除によって最終的なRGBがどれだけ変わるかは考慮されない．特に40次元のゼロ率80\%では，第2全結合層に残る重みは1,600個中320個である．この条件で色補正に必要な接続も削除され，見本に対する青みや黒マスの再現誤差につながった可能性がある．
+
+一方，実験Dは学習用の色票に対し，重みを削除したときのRGB推定MSEの変化を基準にする．このため，行内で相対的に小さい重みでも，削除すると色補正の誤差が大きく増える場合は残りやすい．80次元のDが同じモデル容量のB・Cよりも小さいMSEを示した理由として，この選び方が色補正に必要な接続の保持に役立ったと考えられる．ただし，8$\times$8の測定は各条件1回であるため，方式間の差が繰り返し測定でも得られるかは今後確認する必要がある．
+
+\subsection{カラースキャナーとしての色再現性}
+反射原稿のデジタル化に関するFADGIの指針では，色の正確さ，灰色のマスの色かぶり，明るさの均一性を個別に評価する\cite{ref:6-1}．色の正確さを調べるには，まず印刷された色票の各マスを測色器で測り，実物の色を基準値とする．次に，同じ色票を読み取り，画像のRGB値を指定された色空間に基づいて基準値と比較できる色の表現に変換する．両者の色の差はCIEDE2000による色差$\Delta E_{00}$で求める．例えば，印刷によって青色の鮮やかさが低下した場合，スキャナーがその印刷物の青色を忠実に読み取れば，実物を基準とした色差は小さくなる．本実験では印刷元画像のRGB値を基準にMSEを求めたため，測定画像との差には印刷による色の変化も含まれ得る．そのため，本実験のMSEは印刷元画像に対する各方式の出力の近さを表す．印刷物そのものを基準とした測色精度を求めるには，色票の各マスを測色する必要がある．灰色のマスの評価では，元の灰色に対して読み取り画像が青や緑などに偏っているかを調べる．例えば，明るさが見本と同程度でも，画像が青みを帯びれば色かぶりが生じている．実験Cの40次元・ゼロ率80\%では，3$\times$3の画像全体が見本に対して青みを帯びた．左下の黒マスの出力では緑成分が赤・青より大きく，黒が明るく出る測定もあった．明るさの均一性の評価では，均一な明るさの面を読み取り，画像内の位置によって明るさがどの程度変わるかを調べる．例えば，均一な面の中央が明るく端が暗く写れば，読み取り範囲内で明るさが均一に再現されていない．今回の測定では，同じ8$\times$8色票を繰り返し読み取った非圧縮40次元でも，MSEは1,798.59から4,228.27まで変動した．反射物の測色では照明と受光の角度も測定条件となる\cite{ref:6-2}．校正値や環境光の変動に加え，手作業でセンサーを合わせる際の位置・距離・角度の違いが，繰り返し測定のばらつきに寄与した可能性がある．
+
+\section{今後の展望}
+今回測定した圧縮モデルの中で，3$\times$3と8$\times$8のMSEがともに最小だった実験Dの80次元を改良の対象とする．現在のDでは，枝刈り前に各重みの影響度を一度だけ計算し，影響度の小さい順にまとめて削除している．同じ色の補正を複数の重みが分担している場合，一部を削除した後には，残りの重みの影響が大きくなることがある．そこで，重みを数段階に分けて削除し，各段階で残った重みの影響度を計算し直す．最終的なゼロ率を現行方式と同じ80\%にそろえれば，モデル容量を維持したまま，重みの選び方の変更によってMSEを下げられるかを調べられる．比較では，同じ学習済みモデルから現行方式と改良方式の圧縮版を作成する．さらに，保存した同一の校正済みRGBを非圧縮版と各圧縮版に入力し，3$\times$3と8$\times$8の両方で非圧縮版に対するMSEの増加が10\%以内に収まるかを確認する．
+実機測定では，センサーの位置を治具で固定し，色票を1マスずつ移動させて各マスの中央を読み取る．これにより，センサーと色票の距離・角度をそろえる．遮光カバーとLEDの点灯時間もそろえ，同じ環境で方式を比較するときは，同一の黒・白の校正値を用いる．3$\times$3と8$\times$8をそれぞれ複数回測定し，画像ごとにMSEを求めたうえで，平均と標準偏差を示す．同じRGB入力を使った比較でMSEが下がり，実機でも繰り返し同じ傾向が得られるかを確認することで，改良の効果と測定時のばらつきを切り分ける．
+カラースキャナーとしての評価では，印刷した色票の各マスを測色器で測定し，読み取った色との色差をCIEDE2000で求める．色差は色票全体の平均を求め，黒や灰色などのマスごとにも確認する．例えば，黒マスの読み取り値が見本より明るい場合は明るさの差を調べ，灰色が青や緑に偏る場合は色かぶりとして評価する．また，均一な明るさの面を複数の位置で読み取り，位置による明るさの差を求める．これらの評価により，MSEが改善したときに，実際の印刷物に対する色や明るさの再現も改善したかを確認する．
+
+\clearpage
+\section{開発支援ツールの活用と検証}
+\subsection{利用の概要}
+本プロジェクトでは，回路図などの図版制作，Arduinoのプログラム作成，ニューラルネットワークの学習，測定結果の管理に開発支援ツールを利用した．計画書と報告書の作成や実装方法の検討にはAI支援ツールも利用し，その出力を実測データやソースコードと照合した．
+
+\subsection{開発支援ツール}
+使用した開発支援ツールと用途を表\ref{tab:8-1}に示す．
+\begin{table}[H]
+    \centering
+    \caption{使用した開発支援ツール}
+    \label{tab:8-1}
+    \renewcommand{\arraystretch}{1.25}
+    \small
+    \begin{tabularx}{\linewidth}{|l|X|}
+        \hline
+        \textbf{ツール} & \textbf{用途} \\ \hline
+        GitHub & ソースコードのバージョン管理と測定結果の保管に使用した．リポジトリは\url{https://github.com/GingerAle0220/agilework2}である． \\ \hline
+        Adobe Illustrator 2026 & カラーセンサーの仕組みを示す模式図，COOとCSRの比較図，回路図などの図版制作に使用した． \\ \hline
+        Arduino IDE 2.3.10 & Arduino用スケッチの作成と編集，コンパイルおよび実機への書込みに使用した． \\ \hline
+        Visual Studio Code 1.145.2 & 測定結果のPPM画像データの入力と保存，Pythonによるニューラルネットワークの学習，Arduino CLIを用いたUNO R4 WiFi向けのコンパイルとメモリ使用量の取得に使用した． \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{AI支援ツールの利用}
+本プロジェクトではChatGPT PlusプランのCodexを使用した．使用したモデルはGPT-6.1系モデルである．Codexは計画書と報告書の文章整理，プログラムの基本設計と詳細設計の検討，Mermaidによる図の下書き，LaTeXの表の作成補助，コードの確認，評価データの集計方針の検討に用いた．開発初期には校正値や環境光の影響でMSEが大きく変動し，安定した計測が難しかった．そこで校正値を保存して同じ測定環境で再利用する方法を検討し，Arduinoのデータメモリ（EEPROM）を用いた保存と復元の実装に活用した．AIの出力には測定していない値を測定済みとして扱ったり，作業用の試験名を報告書本文に残したりする可能性がある．そこで，生成した文章やコードは実測データ，ソースコード，計画書に定めたMOEとMOPおよび実際の測定条件と照合し，必要に応じて修正した．本プロジェクトでは人間による検証と修正を前提として，AIを設計，実装，評価および文章化の補助に利用した．
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{ref:1-1}2026 ROHM Co., Ltd. All rights reserved.「センサ基礎編カラーセンサ」\\
+\url{https://techweb.rohm.co.jp/product/sensor/sensor-device/5077/}（2026/10/13参照）
+\bibitem{ref:2-1}Naoki Takahashi, Weicheng Fang, Ruihao Xue, Sho Okada, Yoshitaka Ohiso, Tomohiro Amemiya, and Nobuhiko Nishiyama
+（$2022$）「Optical ReLU using membrane lasers for an all-optical neural network」『Optics Letters』第$47$巻第$21$号 pp. 5715-5718\\
+\url{https://doi.org/10.1364/OL.471603}
+\bibitem{ref:2-2}PyTorch Contributors「Linear — PyTorch Documentation」\\
+\url{https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html}（2026/10/13参照）
+\bibitem{ref:2-3}Carnegie Mellon University（2025）「Neural Networks」『10-315 Introduction to Machine Learning』Section 1.5.3, Counting parameters\\
+\url{https://www.cs.cmu.edu/~10315-s25/notes/10315_S25_Notes_Neural_Networks.pdf}（2026/10/13参照）
+\bibitem{ref:2-4}Arduino（2026）「Arduino UNO R4 WiFi User Manual」pp. 1--2, 10\\
+\url{https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf}（2026/10/13参照）
+\bibitem{ref:3-1}Davis Blalock, Jose Javier Gonzalez Ortiz, Jonathan Frankle, and John Guttag（2020）「What is the State of Neural Network Pruning?」『Proceedings of Machine Learning and Systems』第2巻\\
+\url{https://proceedings.mlsys.org/paper_files/paper/2020/hash/6c44dc73014d66ba49b28d483a8f8b0d-Abstract.html}
+\bibitem{ref:3-3}Andrew W. Appel（2025）「Formal Verification of COO to CSR Sparse Matrix Conversion」『Electronic Proceedings in Theoretical Computer Science』第432巻，pp. 3--18\\
+\url{https://www.cs.princeton.edu/~appel/papers/coo-csr.pdf}
+\bibitem{ref:3-4}村上舜（2024）「GPUにおける疎行列密ベクトル積の高速化のための非ゼロ要素位置辞書圧縮を適用した疎行列格納形式の提案」北陸先端科学技術大学院大学，修士論文，2.4.1節および2.4.2節\\
+\url{https://dspace.jaist.ac.jp/dspace/bitstream/10119/18899/6/paper.pdf}（2026/10/14参照）
+\bibitem{ref:4-1}小林和夫（1991）「2つの平均二乗誤差」『写真測量とリモートセンシング』第30巻第3号，pp.~42--48．
+\url{https://doi.org/10.4287/jsprs.30.3_42}
+\bibitem{ref:6-1}Federal Agencies Digital Guidelines Initiative, Still Image Working Group（2023）「Technical Guidelines for Digitizing Cultural Heritage Materials」第3版，2.4節．\\
+\url{https://www.digitizationguidelines.gov/guidelines/digitize-technical.html}
+\bibitem{ref:6-2}National Institute of Standards and Technology（2007）「0:45 Surface Color」NIST Special Publication 250-71．\\
+\url{https://www.nist.gov/publications/045-surface-color}
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\section{付録}
+実験に用いたソースコードの掲載先を以下に示す．\par
+\noindent\url{https://github.com/GingerAle0220/agilework2}\par
+CSR版は40次元のスケッチを代表として示す．
+
+\subsection{実験AのArduinoスケッチ}
+\lstinputlisting[style=cppstyle,caption={実験AのArduinoスケッチ},label={lst:9-1}]{src/ajairu1_neural-bottan3.ino}
+\subsection{CSR版のArduinoスケッチ（40次元）}
+\lstinputlisting[style=cppstyle,caption={CSR版のArduinoスケッチ（40次元）},label={lst:9-2}]{src/csr_float40.ino}
+\subsection{実験Aのヘッダ作成（教員提供）}
+\lstinputlisting[style=pythonstyle,caption={実験Aのヘッダ作成（教員提供）},label={lst:9-5}]{src/train_L1_normalization.py}
+\subsection{実験Bのヘッダ作成}
+\lstinputlisting[style=pythonstyle,caption={実験Bのヘッダ作成},label={lst:9-3}]{src/train_L1_normalization_Pruning+CSR.py}
+\subsection{実験Cのヘッダ作成}
+\lstinputlisting[style=pythonstyle,caption={実験Cのヘッダ作成},label={lst:9-6}]{src/train_L1_normalization_CSR+行別適応閾値.py}
+\subsection{実験Dのヘッダ作成}
+\lstinputlisting[style=pythonstyle,caption={実験Dのヘッダ作成},label={lst:9-7}]{src/train_L1_normalization_CSR+RGB影響度.py}
+\subsection{Arduinoのコンパイル計測}
+\lstinputlisting[style=pythonstyle,caption={Arduinoのコンパイル計測},label={lst:9-4}]{src/compile_headers.py}
